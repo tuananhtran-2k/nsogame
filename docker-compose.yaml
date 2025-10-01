@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+  mariadb:
+    image: mariadb:11.4.2   # dùng bản mới nhất ổn định, không dùng :latest
+    container_name: mariadb_server
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456aA@   # đổi mật khẩu root
+      MYSQL_DATABASE: nso_db                 # tạo DB mặc định
+      MYSQL_USER: anhtbt                   # tạo user
+      MYSQL_PASSWORD: 123456aA@          # mật khẩu user
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql             # lưu trữ data persistent
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql  # optional script init
+
+volumes:
+  db_data:
